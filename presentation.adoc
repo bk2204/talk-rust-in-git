@@ -1,0 +1,110 @@
+= Rust in Git: Status, Internals, and Features
+:author: brian m. carlson (they/them)
+:source-highlighter: pygments
+:pygments-style: paraiso-dark
+:revealjs_totalTime: 1200
+:revealjs_width: 1400
+
+== Why Rust in Git?
+
+* Rust provides memory safety
+** A decent number of Git's security issues are memory safety issues
+* Rust is easier to write correctly than C
+** Compiler catches memory safety and thread safety issues
+* Rust has good FFI with C
+** Easy to port things incrementally
+* Rust is a really popular language
+** May bring in newer contributors
+
+== Why Rust in Git?, continued
+
+* Sensible iteration
+** Our C code provides macros, foreach functions, and a variety of other options
+* Better data structures
+** Built-in maps and sets
+* Forced initialization
+** No more zero initialization
+** Zero-initialization causes a lot of subtle dependencies on globals in our C code
+* Less dependency on globals in Git
+** Mutable static variables are unsafe, so we don't use them in our Rust code
+
+== Why not Rust in Git?
+
+* Not as portable as C
+** Doesn't work on Linux ia64 or alpha or NonStop
+** Effectively requires LLVM
+* Lifetime of releases is 6 weeks
+** We're not targeting only the latest stable release
+
+[.notes]
+----
+* Architectures not available for sale
+* Supported on
+** Linux, FreeBSD, NetBSD, OpenBSD, Apache NuttX, VxWorks, macOS, Windows
+----
+
+== Possible Portability Improvements
+
+* Compilers
+** gccrs is a Rust frontend for GCC
+*** Currently targeting Rust 1.49 (release in December 2020)
+** mrustc is a Rust compiler written in C++
+* Exploring the possibility of using mrustc to compile Git's code
+** Needs patches to compile static libraries
+* Still needs updates to libcore and libstd, but it removes dependency on LLVM
+** Upstream Rust doesn't carry library support for third-party compilers
+** This may require distros to carry portability patches
+
+== Rust Versions Supported
+
+* Right now, we're targeting Rust 1.49 to allow for gccrs
+* My proposal is the version in Debian stable, plus one year of oldstable
+** For instance, when Debian 14 comes out, we'll support Debian 13's compiler for 1 more year
+** Effectively three years of support
+** Many distros offer a more up to date version for compiling Chromium and Firefox
+* Many crates aggressively bump versions
+** We need to be very careful about dependencies
+
+== Adoption of Rust
+
+* Autodetected in 2.52 by Meson and disabled by default in the Makefile
+* Enabled by default in 2.55
+* Mandatory in Git 3.0
+
+== Code Already Upstream
+
+* First was `varint`, our variable-length integer parser
+* Hash algorithm abstraction
+* Checksum-file implementation (packs, indexes, interoperability object maps)
+
+== Code Already Written: Error Type
+
+* Rust returns `Result<T, E>` and this exposes an error type across C and Rust
+* C version is exactly 128 bits in size, since most ABIs support returning two registers
+
+== Code Already Written: Strbuf
+
+* Git has an internal string buffer type called `strbuf`
+* Rust code can use that or `Vec<u8>`, as appropriate
+* Uses `Write` trait so formatting is easy
+
+== Code Already Written
+
+* Hex object ID parsing and serialization
+* Tree parser
+** Can parse and iterate over tree entries
+* Parsing header-based objects (trees and commits)
+* Parsing signatures
+* Object file mapping
+** Allows testing
+* Object file conversion
+
+== Things to Support in the Future
+
+* Index parsing and serialization
+* Packfile parsing and serialization
+** Source of security-sensitive code and security issues
+* Hash algorithm migration
+* Incremental tree parsing
+
+== That's it!
