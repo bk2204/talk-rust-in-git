@@ -76,6 +76,12 @@
 * First was `varint`, our variable-length integer parser
 * Hash algorithm abstraction
 * Checksum-file implementation (packs, indexes, interoperability object maps)
+** Writes files with SHA-1/SHA-256 hash of contents at end and fsyncs them
+
+[.notes]
+----
+* Note that packs and indexes are not implemented
+----
 
 == Code Already Written: Error Type
 
