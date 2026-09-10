@@ -94,17 +94,21 @@
 * Git has an internal string buffer type called `strbuf`
 * Rust code can use that or `Vec<u8>`, as appropriate
 * Uses `Write` trait so formatting is easy
+** All native Rust formatting can be used here
+
+== Code Already Written: SHA-256 Interoperability
+
+* Object maps for loose objects and submodules
+** This allows in-memory testing, including round-tripping
+* Tree parser
+** Can parse and iterate over tree entries
+* Object file conversion
+* Parsing header-based objects (trees and commits)
+* Parsing signatures
 
 == Code Already Written
 
 * Hex object ID parsing and serialization
-* Tree parser
-** Can parse and iterate over tree entries
-* Parsing header-based objects (trees and commits)
-* Parsing signatures
-* Object file mapping
-** Allows testing
-* Object file conversion
 
 == Things to Support in the Future
 
