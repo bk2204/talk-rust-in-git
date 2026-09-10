@@ -87,6 +87,7 @@
 
 * Rust returns `Result<T, E>` and this exposes an error type across C and Rust
 * C version is exactly 128 bits in size, since most ABIs support returning two registers
+** Contains error code (0 for success) with flags and a code-specific pointer/integer value
 
 == Code Already Written: Strbuf
 
