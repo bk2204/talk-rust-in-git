@@ -1,11 +1,12 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    asciidoctor (2.0.23)
-    asciidoctor-revealjs (5.1.0)
+    asciidoctor (2.0.26)
+    asciidoctor-revealjs (5.2.0)
       asciidoctor (>= 2.0.0, < 3.0.0)
     logger (1.7.0)
-    pygments.rb (3.0.0)
+    pygments.rb (5.0.0)
+      logger (~> 1.7)
 
 PLATFORMS
   arm64-darwin-25
@@ -17,4 +18,4 @@ DEPENDENCIES
   pygments.rb
 
 BUNDLED WITH
-   2.4.20
+  4.0.20
