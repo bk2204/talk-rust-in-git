@@ -132,6 +132,13 @@
 
 * Hex object ID parsing and serialization
 ** Makes use of Rust `Display` trait for zero-copy formatting
+* Partial base85 code
+** Used in binary diffs
+
+[.notes]
+--
+* Traditional for me to write code the day before Git Merge
+--
 
 == Things to Support in the Future
 
