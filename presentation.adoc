@@ -28,6 +28,11 @@
 * Less dependency on globals in Git
 ** Mutable static variables are unsafe, so we don't use them in our Rust code
 
+[.notes]
+--
+* `struct object_id` uses `the_hash_algo` if the `algo` member is 0.
+--
+
 == Why not Rust in Git?
 
 * Not as portable as C
@@ -96,6 +101,11 @@
 * Uses `Write` trait so formatting is easy
 ** All native Rust formatting can be used here
 
+[.notes]
+--
+* Need for many of the C formatting functions is gone
+--
+
 == Code Already Written: SHA-256 Interoperability
 
 * Object maps for loose objects and submodules
@@ -117,6 +127,11 @@
 ** Source of security-sensitive code and security issues
 * Hash algorithm migration
 * Incremental tree parsing
+
+[.notes]
+--
+* Less important that the security reports are valid than whether we get them
+--
 
 == One More Thing
 
