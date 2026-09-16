@@ -88,7 +88,9 @@
 == Code Already Upstream
 
 * First was `varint`, our variable-length integer parser
+** Thanks to Patrick Steinhardt
 * Hash algorithm abstraction
+* Object ID structure
 * Checksum-file implementation (packs, indexes, interoperability object maps)
 ** Writes files with SHA-1/SHA-256 hash of contents at end and fsyncs them
 
