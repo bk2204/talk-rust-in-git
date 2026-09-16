@@ -56,7 +56,7 @@
 
 * Compilers
 ** gccrs is a Rust frontend for GCC
-*** Currently targeting Rust 1.49 (release in December 2020)
+*** Currently targeting Rust 1.49 (released in December 2020)
 ** mrustc is a Rust compiler written in C++
 * Exploring the possibility of using mrustc to compile Git's code
 ** Needs patches to compile static libraries
