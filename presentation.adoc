@@ -124,12 +124,14 @@
 * Tree parser
 ** Can parse and iterate over tree entries
 * Object file conversion
-* Parsing header-based objects (trees and commits)
+* Parsing header-based objects (tags and commits)
+** Uses zero-copy operations when possible
 * Parsing signatures
 
 == Code Already Written
 
 * Hex object ID parsing and serialization
+** Makes use of Rust `Display` trait for zero-copy formatting
 
 == Things to Support in the Future
 
