@@ -5,6 +5,8 @@
 :revealjs_totalTime: 1200
 :revealjs_width: 1400
 
+== Rationale
+
 == Why Rust in Git?
 
 * Rust provides memory safety
@@ -33,6 +35,8 @@
 * `struct object_id` uses `the_hash_algo` if the `algo` member is 0.
 --
 
+== Potential Pitfalls
+
 == Why not Rust in Git?
 
 * Not as portable as C
@@ -60,6 +64,8 @@
 ** Upstream Rust doesn't carry library support for third-party compilers
 ** This may require distros to carry portability patches
 
+== Adoption
+
 == Rust Versions Supported
 
 * Right now, we're targeting Rust 1.49 to allow for gccrs
@@ -75,6 +81,8 @@
 * Autodetected in 2.52 by Meson and disabled by default in the Makefile
 * Enabled by default in 2.55
 * Mandatory in Git 3.0
+
+== Code: Past, Present, and Future
 
 == Code Already Upstream
 
