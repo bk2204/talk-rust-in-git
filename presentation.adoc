@@ -37,11 +37,11 @@
 ** We're not targeting only the latest stable release
 
 [.notes]
-----
+--
 * Architectures not available for sale
 * Supported on
 ** Linux, FreeBSD, NetBSD, OpenBSD, Apache NuttX, VxWorks, macOS, Windows
-----
+--
 
 == Possible Portability Improvements
 
@@ -79,9 +79,9 @@
 ** Writes files with SHA-1/SHA-256 hash of contents at end and fsyncs them
 
 [.notes]
-----
+--
 * Note that packs and indexes are not implemented
-----
+--
 
 == Code Already Written: Error Type
 
@@ -124,8 +124,8 @@
 * This is a SHA-256 repository
 
 [.notes]
-----
+--
 * SHA-256 now in private preview, not yet publicly available
-----
+--
 
 == That's it!
