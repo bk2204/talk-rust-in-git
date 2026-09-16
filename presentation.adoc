@@ -141,6 +141,8 @@
 * Less important that the security reports are valid than whether we get them
 --
 
+== That's mostly it, but…
+
 == One More Thing
 
 * Slides are available at https://github.com/bk2204/talk-rust-in-git
@@ -148,7 +150,8 @@
 
 [.notes]
 --
-* SHA-256 now in private preview, not yet publicly available
+* SHA-256 now in private preview
+* SHA-256 repository creation not yet publicly available, but it's coming
 --
 
-== That's it!
+== That's all, folks!
