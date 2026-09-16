@@ -137,8 +137,9 @@
 
 * Index parsing and serialization
 * Packfile parsing and serialization
-** Source of security-sensitive code and security issues
+** Source of security-sensitive code and security reports
 * Hash algorithm migration
+** Converting repositories in place from one algorithm to another or to multiple algorithms
 * Incremental tree parsing
 
 [.notes]
